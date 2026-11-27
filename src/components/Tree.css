@@ -1,0 +1,160 @@
+.tree {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+/* Rows overlap by 1px so the stripes read as one continuous line. */
+.tree > * + * {
+  margin-top: -1px;
+}
+
+/* ---- vertical-stripe ---- */
+.vertical-stripe {
+  display: block;
+  flex: none;
+  align-self: stretch;
+  width: var(--vertical-stripe-width);
+  background: var(--primary-color);
+}
+
+.vertical-stripe--next-to-last {
+  background: linear-gradient(
+    to bottom,
+    var(--primary-color) 0%,
+    var(--primary-color) 85%,
+    var(--secondary-color) 100%
+  );
+}
+
+.vertical-stripe--last {
+  background: var(--secondary-color);
+  border-bottom-left-radius: var(--label-corner-radius);
+}
+
+/* ---- section-label ---- */
+.section-label {
+  display: flex;
+  align-items: center;
+  min-height: var(--label-height);
+  padding: 10px var(--label-padding-right) 10px var(--label-padding-left);
+  border-radius: 0 var(--label-corner-radius) var(--label-corner-radius) 0;
+  background: var(--primary-color);
+  color: var(--white);
+  text-decoration: none;
+  overflow: hidden;
+}
+
+.section-label--secondary {
+  background: var(--secondary-color);
+}
+
+a.section-label:hover .section-label__text {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* Figma text style: Heading 2 */
+.section-label__text {
+  margin: 0;
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-size: var(--h2-size);
+  line-height: normal;
+  text-transform: capitalize;
+  text-wrap: balance;
+}
+
+/* section-label Variant2 (749:5954): pencil icon, symmetric padding, pill end. */
+.section-label--edit {
+  position: relative;
+  align-self: flex-start;
+  gap: var(--p-size);
+  height: var(--label-height);
+  padding-inline: var(--label-padding-right);
+  border-radius: 0 50px 50px 0;
+  cursor: pointer;
+}
+
+.section-label__icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.section-label__picker {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px; /* avoids iOS zoom on focus */
+}
+
+.section-label--edit:hover .section-label__text {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.section-label--edit:focus-within {
+  outline: 3px solid var(--black);
+  outline-offset: 2px;
+}
+
+/* ---- section-header ---- */
+.section-header {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: var(--section-header-height);
+}
+
+.section-header .vertical-stripe {
+  margin-right: -1px;
+}
+
+.section-header--last {
+  align-items: flex-end;
+  min-height: var(--section-header-height--last);
+}
+
+.section-header .section-label {
+  min-width: 0;
+}
+
+/* ---- section-lead ---- */
+.section-lead {
+  display: grid;
+  grid-template-columns: var(--vertical-stripe-width) minmax(0, 1fr);
+  width: 100%;
+  background: var(--gray-light);
+}
+
+.section-lead__text {
+  max-width: 500px;
+  padding: var(--title-box-padding) var(--label-padding-right) var(--title-box-padding) var(--label-padding-left);
+}
+
+.section-lead__text .paragraph {
+  max-width: 400px;
+}
+
+/* ---- section ---- */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-size);
+  width: 100%;
+  max-width: 500px;
+  padding-block: var(--p-size);
+}
+
+.section__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-size);
+  padding-inline: var(--p-size);
+}

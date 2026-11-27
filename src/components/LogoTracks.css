@@ -1,0 +1,96 @@
+.logo-tracks {
+  position: relative;
+  flex: none;
+  width: 365px;
+  height: 262.476px;
+}
+
+.logo-tracks__pill-box {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+}
+
+.logo-tracks__pill {
+  display: block;
+  flex: none;
+  border-radius: 50px;
+  transition: filter 120ms ease;
+}
+
+.logo-tracks__pill:hover,
+.logo-tracks__pill:focus-visible {
+  filter: brightness(1.12);
+}
+
+.logo-tracks__label-box {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.logo-tracks__label {
+  display: block;
+  flex: none;
+  color: var(--white);
+  font-family: var(--font-family);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.logo-tracks__label--shadow {
+  text-shadow: 0 4px 4px rgb(0 0 0 / 0.25);
+}
+
+/* Executive Function ring ("Union") with its curved label */
+.logo-tracks__ring {
+  position: absolute;
+  left: 82px;
+  top: 43px;
+  width: 200px;
+  height: 178px;
+}
+
+.logo-tracks__ring-img {
+  position: absolute;
+  top: 0;
+  left: -2%;
+  width: 104%;
+  height: 104.49%;
+  max-width: none;
+}
+
+.logo-tracks__ring-label {
+  position: absolute;
+  left: 39.38px; /* 121.38 − 82 */
+  top: 114.55px; /* 157.55 − 43 */
+  width: 126.27px;
+  height: 40.61px;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* Keep the fixed-geometry logo inside narrow phones. */
+@media (max-width: 400px) {
+  .logo-tracks {
+    zoom: 0.9;
+  }
+}
+
+@media (max-width: 355px) {
+  .logo-tracks {
+    zoom: 0.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-tracks__pill {
+    transition: none;
+  }
+}

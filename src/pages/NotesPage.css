@@ -1,0 +1,67 @@
+.notes {
+  align-items: center;
+  padding-top: var(--p-size);
+  padding-bottom: var(--p-size);
+}
+
+/* Figma: notes--anonymous (456:2618) */
+.notes-anonymous {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 31px;
+  width: 100%;
+  max-width: 335px;
+  padding-inline: 5px;
+}
+
+.notes-anonymous .paragraph {
+  width: 100%;
+  font-size: 16px;
+  white-space: pre-wrap;
+}
+
+.notes-anonymous__thumbs {
+  display: grid;
+  grid-template-columns: repeat(2, 148px);
+  justify-content: space-between;
+  gap: 39px;
+  width: 100%;
+}
+
+.notes-anonymous__thumbs img {
+  width: 148px;
+  height: 114px;
+  object-fit: cover;
+}
+
+/* Figma: Note List (73:270) + Note (171:280) */
+.note-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  width: 100%;
+  max-width: calc(var(--note-width-max) + 22px);
+  padding: 0 11px;
+}
+
+.notes__empty {
+  text-align: center;
+}
+
+.notes__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 331px;
+  padding-top: 8px;
+}
+
+@media print {
+  .header,
+  .notes__actions {
+    display: none;
+  }
+}

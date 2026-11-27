@@ -1,0 +1,117 @@
+/*
+ * Design tokens mirrored from the Figma variable collections in
+ * "Neurospicy Info Web":
+ *   - "Variable collection"  -> brand colors
+ *   - "layout"               -> small / large modes (switched by media query)
+ *   - "color-codes"          -> per-neurotype primary/secondary (data-theme)
+ */
+
+:root {
+  /* Brand colors */
+  --orange: #ff9800;
+  --orange-halftone: rgb(242 143 0 / 0.6);
+  --blue: #044470;
+  --blue-halftone: rgb(4 68 112 / 0.6);
+  --gray-light: #e6e6e6;
+  --gray-dark: #323232;
+  --green: #4caf50;
+  --purple: #63299b;
+  --red: #ce3043;
+  --turquoise: #009688;
+  --yellow: #caaf27;
+  --black: #070707;
+  --black-halftone: rgb(7 7 7 / 0.6);
+  --white: #ffffff;
+  --context-color: var(--blue);
+
+  --rainbow: linear-gradient(
+    90deg,
+    var(--red) 0%,
+    var(--orange) 15.87%,
+    var(--yellow) 32.698%,
+    var(--green) 48.564%,
+    var(--turquoise) 62.025%,
+    var(--blue) 77.891%,
+    var(--purple) 93.75%
+  );
+
+  --font-family: 'Lexend Deca', system-ui, sans-serif;
+
+  /* layout: small mode */
+  --h1-size: 24px;
+  --h2-size: 24px;
+  --p-size: 16px;
+  --background-color: var(--gray-light);
+  --label-height: 52px;
+  --label-padding-right: 26px;
+  --label-padding-left: 13px;
+  --label-corner-radius: 26px;
+  --label-margin-vertical: 52px;
+  --title-box-stroke-weight: 14px;
+  --title-box-padding: 16px;
+  --icon-width: 44px;
+  --icon-height: var(--icon-width);
+  --header-height: 156px;
+  --vertical-stripe-width: var(--label-height);
+  --section-header-height: 82px;
+  --section-header-height--last: 68px;
+  --stripe-corner-radius: 26px;
+  --note-width-max: 400px;
+  --note-border-width: 2px;
+  --note-corner-radius: var(--label-corner-radius);
+  --note-padding: 32px;
+  --container-max-width: 1000px;
+  --column-max-width: 402px;
+
+  /* Default color-code mode: General */
+  --primary-color: var(--black);
+  --secondary-color: var(--black);
+}
+
+/* layout: large mode */
+@media (min-width: 768px) {
+  :root {
+    --h1-size: 40px;
+    --h2-size: 40px;
+    --p-size: 18px;
+    --label-padding-right: 52px;
+    --label-padding-left: 52px;
+    --note-width-max: 500px;
+    --note-border-width: 4px;
+    --column-max-width: 440px;
+  }
+}
+
+/* color-codes modes */
+[data-theme='general'] {
+  --primary-color: var(--black);
+  --secondary-color: var(--black);
+}
+[data-theme='adhd'] {
+  --primary-color: var(--orange);
+  --secondary-color: var(--blue);
+}
+[data-theme='autism'] {
+  --primary-color: var(--yellow);
+  --secondary-color: var(--blue);
+}
+[data-theme='dyslexia'] {
+  --primary-color: var(--red);
+  --secondary-color: var(--blue);
+}
+[data-theme='dyspraxia'] {
+  --primary-color: var(--purple);
+  --secondary-color: var(--blue);
+}
+[data-theme='dyscalculia'] {
+  --primary-color: var(--green);
+  --secondary-color: var(--blue);
+}
+[data-theme='tourettes'] {
+  --primary-color: var(--turquoise);
+  --secondary-color: var(--blue);
+}
+[data-theme='executive-function'] {
+  --primary-color: var(--blue);
+  --secondary-color: var(--blue);
+}

@@ -1,0 +1,26 @@
+/* Container: fills the width on small screens, max 1000px centered on large (Figma: Large frames). */
+.shell {
+  position: relative;
+  width: 100%;
+  max-width: var(--container-max-width);
+  min-height: 100dvh;
+  margin-inline: auto;
+  background: var(--background-color);
+  display: flex;
+  flex-direction: column;
+}
+
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* Main content takes the leftover height so the footer sits at the bottom on short pages. */
+.page__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}

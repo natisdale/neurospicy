@@ -1,0 +1,33 @@
+.trait {
+  justify-content: space-between;
+}
+
+.trait--centered {
+  justify-content: center;
+}
+
+/* Figma: "Main" frame on Hyperactivity / Impulsivity / Attention */
+.trait-media {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  max-width: 500px;
+  padding: var(--p-size);
+}
+
+.trait-media--spacious {
+  gap: 58px;
+  padding-top: 58px;
+}
+
+/* Figma: under-construction (490:3800) */
+.under-construction {
+  width: 100%;
+  padding: 16px;
+  background: var(--gray-light);
+}
+
+.under-construction .paragraph {
+  font-size: 16px;
+}

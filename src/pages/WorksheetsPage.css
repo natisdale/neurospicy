@@ -1,0 +1,17 @@
+.worksheets {
+  align-items: center;
+  gap: var(--p-size);
+  padding-block: var(--p-size);
+}
+
+.worksheets__item {
+  display: block;
+  width: 100%;
+  max-width: 792px;
+}
+
+.worksheets__item img {
+  width: 100%;
+  aspect-ratio: 792 / 612;
+  object-fit: cover;
+}

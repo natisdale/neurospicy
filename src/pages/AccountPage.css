@@ -1,0 +1,17 @@
+.account {
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 32px;
+  padding: 32px var(--p-size);
+}
+
+.account__warning {
+  width: 100%;
+  max-width: 310px;
+  white-space: pre-wrap;
+}
+
+.account__actions {
+  width: 100%;
+  max-width: 331px;
+}

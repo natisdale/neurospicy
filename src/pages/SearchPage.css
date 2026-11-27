@@ -1,0 +1,42 @@
+/* Figma: Results List */
+.search-results {
+  align-items: center;
+  gap: var(--p-size);
+  padding: 15px var(--p-size) var(--p-size);
+}
+
+.search-results__count {
+  width: 100%;
+  font-weight: 600;
+  font-size: var(--h2-size);
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.search-results__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--p-size);
+}
+
+/* Figma: Result — pill in the trait's color code */
+.search-results__result {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 10px;
+  border-radius: 50px;
+  background: var(--primary-color);
+  color: var(--white);
+  font-size: var(--p-size);
+  text-decoration: none;
+  text-wrap: pretty;
+}
+
+.search-results__result:hover {
+  text-decoration: underline;
+}

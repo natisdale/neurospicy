@@ -1,0 +1,84 @@
+/* Figma: Header (245:616) — header-left-button / header-filler / Title / header-rightt-button */
+.header {
+  display: grid;
+  grid-template-columns: var(--label-height) minmax(0, 1fr) auto minmax(0, 1fr) var(--label-height);
+  height: var(--header-height);
+  width: 100%;
+  background: var(--gray-light);
+}
+
+.header__side,
+.header__filler {
+  display: grid;
+  grid-template-rows: repeat(3, var(--label-height));
+  overflow: hidden;
+}
+
+.header__side {
+  width: var(--label-height);
+  background: var(--primary-color);
+}
+
+.header--buttonless .header__side--left {
+  background: var(--black);
+}
+
+.header__cell {
+  display: block;
+  width: 100%;
+  height: var(--label-height);
+}
+
+.header__cell--gray {
+  background: var(--gray-light);
+}
+
+.header__cell--primary {
+  background: var(--primary-color);
+}
+
+.header__icon-button {
+  justify-self: center;
+  align-self: center;
+  width: var(--icon-width);
+  height: var(--icon-height);
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.header__icon-button img {
+  width: 100%;
+  height: 100%;
+}
+
+.header__title-box {
+  align-self: center;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  max-width: calc(100vw - 2 * var(--label-height));
+  padding: var(--title-box-padding);
+  border: var(--title-box-stroke-weight) solid var(--primary-color);
+  background: var(--white);
+}
+
+.header__title {
+  color: var(--primary-color);
+  font-family: var(--font-family);
+  font-weight: 900;
+  font-size: var(--h1-size);
+  line-height: normal;
+  text-align: center;
+  text-transform: capitalize;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.header__title--wordmark {
+  font-weight: 700;
+  text-transform: none;
+  white-space: nowrap;
+}

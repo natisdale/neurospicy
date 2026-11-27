@@ -1,0 +1,53 @@
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 300px; /* Figma: Button--Primary / --Secondary are 300 wide */
+  margin-inline: auto;
+  height: 74px;
+  padding-inline: 24px;
+  border: 1px solid var(--white);
+  border-radius: 100px;
+  background: var(--black);
+  color: var(--white);
+  box-shadow: 0 4px 4px 2px rgb(0 0 0 / 0.25);
+  font-family: var(--font-family);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: normal;
+  text-align: center;
+  text-decoration: none;
+  text-transform: capitalize;
+  white-space: nowrap;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.button:hover {
+  box-shadow: 0 6px 8px 2px rgb(0 0 0 / 0.3);
+}
+
+.button:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 2px 1px rgb(0 0 0 / 0.25);
+}
+
+.button--secondary {
+  border-color: var(--black);
+  background: var(--gray-light);
+  color: var(--black);
+}
+
+/* Figma shows the home Search button blurred until there is something to search. */
+.button:disabled {
+  filter: blur(2px);
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

@@ -1,0 +1,9 @@
+/* Figma: context-buttons (777:7001) — centered, p-size padding all round. */
+.context-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: var(--p-size);
+}

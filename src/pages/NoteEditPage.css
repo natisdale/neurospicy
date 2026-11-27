@@ -1,0 +1,49 @@
+/* Figma: Note (550:3799) */
+.note-edit {
+  justify-content: space-evenly;
+  gap: var(--p-size);
+  padding-block: var(--p-size);
+}
+
+/* Figma: note__form (756:6768) */
+.note-edit__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 331px;
+  margin-inline: auto;
+}
+
+/* Figma: Note-Field (73:289) */
+.note-field {
+  width: 100%;
+  height: 300px;
+  padding: 16px;
+  border: var(--note-border-width) solid var(--primary-color);
+  border-radius: var(--note-corner-radius);
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-family);
+  font-size: 20px;
+  line-height: normal;
+  resize: vertical;
+}
+
+.note-field::placeholder {
+  color: var(--black);
+  font-weight: 600;
+  text-transform: capitalize;
+  opacity: 1;
+}
+
+@media (min-width: 768px) {
+  .note-edit__form {
+    max-width: var(--note-width-max);
+  }
+}
+
+.note-field:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}

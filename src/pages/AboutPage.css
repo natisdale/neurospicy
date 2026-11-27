@@ -1,0 +1,15 @@
+/* Figma: About (674:5653 small, 749:5693 large) — section is max 500px, centred in the container. */
+.about .section {
+  align-self: center;
+  padding-top: var(--p-size);
+}
+
+.about .section__body {
+  gap: 16px;
+}
+
+.about__logo {
+  width: 100%;
+  aspect-ratio: 1280 / 720;
+  object-fit: contain;
+}

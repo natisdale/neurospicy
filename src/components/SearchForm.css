@@ -1,0 +1,42 @@
+.search-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.search-form__prompt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 37px;
+  font-size: 20px;
+  text-align: center;
+}
+
+.search-form__field {
+  width: 100%;
+  height: 108px;
+  padding: 0 34px;
+  border: 5px solid var(--black);
+  border-radius: 50px;
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-family);
+  font-size: 16px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search-form__field::placeholder {
+  color: var(--gray-dark);
+  text-transform: capitalize;
+  opacity: 1;
+}
+
+/* Figma: the Home Search button fills the search column. */
+.search-form .button {
+  max-width: none;
+}

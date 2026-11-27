@@ -1,0 +1,90 @@
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: var(--black-halftone);
+}
+
+/* Opens below the header, aligned to the right edge of the container. */
+.menu {
+  position: absolute;
+  z-index: 11;
+  top: var(--header-height);
+  right: 0;
+  min-width: 176px;
+  min-height: calc(100dvh - var(--header-height));
+  padding: 24px 54px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  background: var(--gray-light);
+  overflow: hidden;
+}
+
+.menu__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.menu__item {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--black);
+  font-family: var(--font-family);
+  font-size: 16px;
+  font-weight: 400;
+  text-align: left;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+a.menu__item:hover,
+button.menu__item:hover {
+  text-decoration: underline;
+}
+
+.menu__language {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 95px;
+}
+
+.menu__divider {
+  width: 100%;
+  height: 2px;
+}
+
+.menu__language-list {
+  display: flex;
+  gap: 8px;
+}
+
+.menu__language-option {
+  flex: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 16px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.menu__language-option.is-current {
+  text-decoration: underline;
+  text-underline-position: from-font;
+}
+
+@media (min-width: 768px) {
+  .menu {
+    min-width: 206px;
+  }
+}

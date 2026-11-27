@@ -1,0 +1,53 @@
+.reading-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding-block: 30px;
+  background: var(--background-color);
+}
+
+/* Figma: list-thumbnails — wraps, 18px gap */
+.reading-list__items {
+  list-style: none;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  width: 100%;
+  padding: 10px;
+}
+
+/* Figma: item-thumbnail */
+.item-thumbnail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 300px;
+  max-width: min(310px, 100%);
+  padding: var(--p-size);
+  border: 1px solid var(--black);
+  border-radius: var(--p-size);
+  background: var(--background-color);
+  overflow: hidden;
+}
+
+.item-thumbnail__cover {
+  width: 100%;
+  height: 428px;
+  object-fit: cover;
+}
+
+.item-thumbnail__title {
+  width: 100%;
+  text-align: center;
+}
+
+/* Small screens: center the single column of books */
+@media (max-width: 767px) {
+  .reading-list__items {
+    justify-content: center;
+  }
+}

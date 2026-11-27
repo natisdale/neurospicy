@@ -1,0 +1,12 @@
+.media {
+  margin: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.media__asset {
+  width: 100%;
+  aspect-ratio: 370 / 208.125; /* 16:9, locked on the Figma "media" layer */
+  object-fit: cover;
+  background: var(--white);
+}
