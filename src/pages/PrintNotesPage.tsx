@@ -1,7 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router';
-import closeIcon from '../assets/figma/close-circle.svg';
-import printIcon from '../assets/figma/print.svg';
 import keyAdhd from '../assets/figma/key-adhd.png';
 import keyAutism from '../assets/figma/key-autism.png';
 import keyDyscalculia from '../assets/figma/key-dyscalculia.png';
@@ -9,6 +7,7 @@ import keyDyslexia from '../assets/figma/key-dyslexia.png';
 import keyDyspraxia from '../assets/figma/key-dyspraxia.png';
 import keyExecutiveFunction from '../assets/figma/key-executive-function.png';
 import keyTourettes from '../assets/figma/key-tourettes.png';
+import { PrintTray } from '../components/PrintTray';
 import { topics, type Theme } from '../content/topics';
 import { useAppState } from '../state/context';
 import type { Note } from '../state/context';
@@ -125,20 +124,7 @@ export function PrintNotesPage() {
     <div className="print-notes">
       <h1 className="visually-hidden">{t('print')}</h1>
       <div className="print-notes__stage">
-        <div className="print-notes__tray">
-          <button type="button" className="print-notes__button" onClick={() => navigate('/notes')} aria-label={t('close')} title={t('close')}>
-            <img src={closeIcon} alt="" width={44} height={44} />
-          </button>
-          <button
-            type="button"
-            className="print-notes__button print-notes__button--print"
-            onClick={() => window.print()}
-            aria-label={t('print')}
-            title={t('print')}
-          >
-            <img src={printIcon} alt="" width={37} height={37} />
-          </button>
-        </div>
+        <PrintTray onClose={() => navigate('/notes')} />
 
         <div className="print-notes__pages">
           {pages.map((page, i) => (

@@ -115,3 +115,27 @@
   --primary-color: var(--blue);
   --secondary-color: var(--blue);
 }
+
+/* layout: Paper mode (print worksheets and notes, 1px = 1pt) */
+.layout-paper {
+  --h1-size: 24px;
+  --h2-size: 14px;
+  --p-size: 14px;
+  --background-color: var(--white);
+  --label-height: 24px;
+  --label-padding-right: var(--h2-size);
+  --label-padding-left: var(--h2-size);
+  --label-corner-radius: 26px;
+  --title-box-stroke-weight: 14px;
+  --title-box-padding: 16px;
+  --header-height: 100px;
+  --vertical-stripe-width: 14px;
+  --section-header-height: 36px;
+  --section-header-height--last: 30px;
+  --stripe-corner-radius: 24px;
+  --note-width-max: 280px;
+  --note-border-width: 4px;
+  --note-padding: var(--h2-size);
+  --container-max-width: 792px;
+  --column-max-width: 380px;
+}

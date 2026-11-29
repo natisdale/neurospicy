@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import editIcon from '../assets/figma/edit.svg';
+import type { Theme } from '../content/topics';
 import type { StripeVariant } from './stripeVariant';
 import './Tree.css';
 
@@ -81,11 +82,13 @@ type SectionHeaderProps = {
   children: ReactNode;
   to?: string;
   variant?: StripeVariant;
+  /** Color-code override for this row, e.g. Executive Function rows inside another topic's tree. */
+  theme?: Theme;
 };
 
-export function SectionHeader({ children, to, variant = 'default' }: SectionHeaderProps) {
+export function SectionHeader({ children, to, variant = 'default', theme }: SectionHeaderProps) {
   return (
-    <div className={`section-header section-header--${variant}`}>
+    <div className={`section-header section-header--${variant}`} data-theme={theme}>
       <span className={`vertical-stripe vertical-stripe--${variant}`} aria-hidden="true" />
       <SectionLabel to={to} tone={variant === 'last' ? 'secondary' : 'primary'}>
         {children}

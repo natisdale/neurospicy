@@ -1,0 +1,50 @@
+/*
+ * Figma: print-button-tray (815:7917). Fixed over the first page's left margin; follows the
+ * centered preview on wide screens. Set --print-page-width on an ancestor to the page width.
+ */
+.print-tray {
+  position: fixed;
+  top: 17px;
+  left: max(17px, calc(50% - var(--print-page-width, 612px) / 2 - 10px + 17px));
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.print-tray__button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--white);
+  cursor: pointer;
+}
+
+.print-tray__button--print {
+  border-radius: 8px;
+}
+
+.print-tray__button img {
+  display: block;
+}
+
+.print-tray__button:hover {
+  background: var(--gray-light);
+}
+
+.print-tray__button:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 2px;
+}
+
+@media print {
+  .print-tray {
+    display: none;
+  }
+}

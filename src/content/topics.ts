@@ -169,7 +169,7 @@ export const topics: Topic[] = [
       uc('reading-fluency', 'reading-fluency'),
       uc('word-recognition', 'word-recognition'),
       uc('phonological-processing', 'phonological-processing'),
-      uc('spelling-written-expression', 'spelling-written-expression'),
+      uc('spelling-written-expression', 'spelling-writing'),
       uc('rapid-automatized-naming', 'rapid-automatized-naming'),
     ],
   },
@@ -211,7 +211,7 @@ export const topics: Topic[] = [
       uc('numerical-facts', 'numerical-facts'),
       uc('calculation-procedures', 'calculation-procedures'),
       uc('math-anxiety', 'math-anxiety'),
-      uc('visual-spatial', 'visual-spatial'),
+      uc('visual-spatial', 'visual-spatial-skills'),
     ],
   },
   {

@@ -13,7 +13,7 @@ import { SearchPage } from './pages/SearchPage';
 import { SignInPage } from './pages/SignInPage';
 import { TopicPage } from './pages/TopicPage';
 import { TraitPage } from './pages/TraitPage';
-import { WorksheetsPage } from './pages/WorksheetsPage';
+import { PrintWorksheetsPage } from './pages/PrintWorksheetsPage';
 import { AppStateProvider } from './state/AppState';
 import './styles/global.css';
 
@@ -27,7 +27,7 @@ const router = createBrowserRouter([
       { path: 'notes/new', element: <NoteEditPage /> },
       { path: 'notes/:id/edit', element: <NoteEditPage /> },
       { path: 'notes/print', element: <PrintNotesPage /> },
-      { path: 'worksheets', element: <WorksheetsPage /> },
+      { path: 'worksheets', element: <PrintWorksheetsPage /> },
       { path: 'sign-in', element: <SignInPage /> },
       { path: 'account', element: <AccountPage /> },
       { path: 'about', element: <AboutPage /> },

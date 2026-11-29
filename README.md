@@ -28,10 +28,11 @@ The site is served from `https://<username>.github.io/neurospicy/`.
 
 | Figma | Code |
 | --- | --- |
-| `layout` variables (small / large modes) | `src/styles/tokens.css` — large mode applies at ≥ 768px |
+| `layout` variables (small / large / Paper modes) | `src/styles/tokens.css` — large mode applies at ≥ 768px; Paper mode is the `.layout-paper` class (print worksheets) |
 | `color-codes` modes (ADHD, Autism, …) | `data-theme` attribute → `--primary-color` / `--secondary-color` |
 | `Localization` variables (en / es) | `src/i18n/strings.ts` (extra keys not yet in Figma are marked **ADDED**) |
 | `authenticated` variable | mock sign-in in `src/state/AppState.tsx` (localStorage, no backend) |
+| print-worksheets, print-notes + print-button-tray | `src/pages/PrintWorksheetsPage.tsx` (12 landscape Letter worksheets), `src/pages/PrintNotesPage.tsx`, `src/components/PrintTray.tsx` |
 | `show-splash` variable + splash--lottie | `src/components/Splash.tsx` overlay, plays `src/assets/lottie/splash.json` (player loads only when shown) |
 | Header, section-header, section-lead, section, reading-list, image, footer, MENU-LIST | `src/components/` |
 | Topic / trait content | `src/content/topics.ts` |

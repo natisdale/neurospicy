@@ -1,0 +1,134 @@
+/* Figma: print-worksheets (550:4187) — print preview on the light-gray background. */
+.print-worksheets {
+  --print-page-width: 792px;
+  min-height: 100dvh;
+  overflow-x: auto;
+  background: var(--gray-light);
+}
+
+.print-worksheets__pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 10px;
+}
+
+/* A landscape Letter page at 1px = 1pt: tree column (hugs its widest row) + writing space. */
+.worksheet-page {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  width: 792px;
+  height: 612px;
+  padding: 20px;
+  overflow: hidden;
+  background: var(--white);
+}
+
+.worksheet-page__tree {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Figma: Title, Property 1=OYGTBPR — the wordmark in a rainbow box. */
+.worksheet-page__title-box {
+  display: flex;
+  justify-content: center;
+  width: 232px;
+  padding: var(--title-box-padding);
+  border: var(--title-box-stroke-weight) solid;
+  border-image: linear-gradient(
+      90deg,
+      var(--orange) 0%,
+      var(--yellow) 17.3%,
+      var(--green) 35%,
+      var(--turquoise) 53.2%,
+      var(--blue) 69.1%,
+      var(--purple) 84.5%,
+      var(--red) 100%
+    )
+    1;
+  background: var(--white);
+}
+
+.worksheet-page__wordmark {
+  margin: 0;
+  color: var(--black);
+  font-family: var(--font-family);
+  font-weight: 700;
+  font-size: var(--h1-size);
+  line-height: normal;
+  white-space: nowrap;
+}
+
+/* Paper labels are a fixed 24px pill on one line. */
+.worksheet-page .section-label {
+  height: var(--label-height);
+  min-height: 0;
+  padding-block: 0;
+}
+
+.worksheet-page .section-label__text {
+  white-space: nowrap;
+}
+
+.worksheet-page__space {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding-inline: 8px;
+}
+
+/* Figma: Lexend Deca Medium 16, black. */
+.worksheet-page__heading {
+  margin: 0;
+  color: var(--black);
+  font-family: var(--font-family);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: normal;
+}
+
+/* Ruled lines every 33px, as in the ADHD notes page. Only whole lines are drawn. */
+.worksheet-page__lines {
+  flex: 1;
+  background: linear-gradient(to bottom, transparent 32px, var(--black) 32px) 0 0 / 100% 33px;
+}
+
+@media print {
+  @page worksheet {
+    size: letter landscape;
+    margin: 0;
+  }
+
+  .print-worksheets {
+    min-height: 0;
+    overflow: visible;
+    background: none;
+  }
+
+  .print-worksheets__pages {
+    display: block;
+    width: auto;
+    padding: 0;
+  }
+
+  /* 792px → 11in (1056px). Height is 1px short of 8.5in so rounding never adds a blank page. */
+  .worksheet-page {
+    page: worksheet;
+    zoom: calc(1056 / 792);
+    height: 611px;
+    break-after: page;
+    print-color-adjust: exact;
+  }
+
+  .worksheet-page:last-child {
+    break-after: auto;
+  }
+}
