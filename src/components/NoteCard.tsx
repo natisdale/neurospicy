@@ -21,7 +21,7 @@ export function NoteCard({ note, open, onToggle }: NoteCardProps) {
   const trayId = `note-tray-${note.id}`;
 
   const onDelete = () => {
-    if (window.confirm(t('confirm-deletion'))) deleteNote(note.id);
+    if (window.confirm(t('confirm-note-deletion'))) deleteNote(note.id);
   };
 
   return (

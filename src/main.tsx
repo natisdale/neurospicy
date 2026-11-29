@@ -8,6 +8,7 @@ import { HomePage } from './pages/HomePage';
 import { NoteEditPage } from './pages/NoteEditPage';
 import { NotesPage } from './pages/NotesPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { PrintNotesPage } from './pages/PrintNotesPage';
 import { SearchPage } from './pages/SearchPage';
 import { SignInPage } from './pages/SignInPage';
 import { TopicPage } from './pages/TopicPage';
@@ -25,6 +26,7 @@ const router = createBrowserRouter([
       { path: 'notes', element: <NotesPage /> },
       { path: 'notes/new', element: <NoteEditPage /> },
       { path: 'notes/:id/edit', element: <NoteEditPage /> },
+      { path: 'notes/print', element: <PrintNotesPage /> },
       { path: 'worksheets', element: <WorksheetsPage /> },
       { path: 'sign-in', element: <SignInPage /> },
       { path: 'account', element: <AccountPage /> },

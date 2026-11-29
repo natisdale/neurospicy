@@ -32,13 +32,14 @@ The site is served from `https://<username>.github.io/neurospicy/`.
 | `color-codes` modes (ADHD, Autism, …) | `data-theme` attribute → `--primary-color` / `--secondary-color` |
 | `Localization` variables (en / es) | `src/i18n/strings.ts` (extra keys not yet in Figma are marked **ADDED**) |
 | `authenticated` variable | mock sign-in in `src/state/AppState.tsx` (localStorage, no backend) |
+| `show-splash` variable + splash--lottie | `src/components/Splash.tsx` overlay, plays `src/assets/lottie/splash.json` (player loads only when shown) |
 | Header, section-header, section-lead, section, reading-list, image, footer, MENU-LIST | `src/components/` |
 | Topic / trait content | `src/content/topics.ts` |
 
 ## Routes
 
 `/` · `/:topic` (adhd, executive-function, dyslexia, autism, dyspraxia, dyscalculia, tourettes) ·
-`/:topic/:trait` · `/search?q=` · `/notes` · `/notes/new` · `/notes/:id/edit` · `/worksheets` · `/sign-in` · `/account` · `/about`
+`/:topic/:trait` · `/search?q=` · `/notes` · `/notes/new` · `/notes/:id/edit` · `/notes/print` · `/worksheets` · `/sign-in` · `/account` · `/about`
 
 ## Known gaps
 
@@ -46,4 +47,3 @@ The site is served from `https://<username>.github.io/neurospicy/`.
   poster frame only. Put the clips in `public/media/` and set `src: publicUrl('media/…')` on the
   media entries in `src/content/topics.ts`.
 - Sign-in, notes and account deletion are local-only (localStorage) for the proof of concept.
-- Splash / Lottie screens are not included.

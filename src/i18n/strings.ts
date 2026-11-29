@@ -93,7 +93,12 @@ export const strings = {
       'Deleting your account will remove any notes you have made.  This operation may not be reversed.',
 
     'make-note': 'Make Note',
-    'confirm-deletion': "Delete this note? This can't be undone.",
+    print: 'Print',
+    'notes-intro': 'Making notes as you reflect on how your experiences connect with traits can help in self-assessment and/or to organize your observations in preparation for a formal assessment.',
+    'notes-online': 'Like to work online?  Sign in to take notes here, and you can export them to PDF at any time.',
+    'notes-offline': 'Prefer to work offline?  Download worksheets with include lists of traits, and spaces for writing or doodling.',
+    'confirm-note-deletion': "Delete this note? This can't be undone.",
+    'confirm-account-deletion': 'Are you sure you want to close your account and delete all data?',
 
     /* ---- ADDED: used by screens, not yet in the Figma Localization collection ---- */
     attention: 'Attention',
@@ -125,14 +130,7 @@ export const strings = {
     'tic-phenomenology': 'Tic Phenomenology',
     'premonitory-urges': 'Premonitory Urges',
     'tic-suppression-ability': 'Tic Suppression Ability',
-    'notes-intro':
-      'Making notes as you reflect on how your experiences connect with traits can help in self-assessment and/or to organize your observations in preparation for a formal assessment.',
-    'notes-online': 'Like to work online?  Sign in to take notes here, and you can export them to PDF at any time.',
-    'notes-offline':
-      'Prefer to work offline?  Download worksheets with include lists of traits, and spaces for writing or doodling.',
-    'notes-empty': 'You have no notes yet. Use the star on any trait page to add one.',
-    'new-note': 'New Note',
-    'export-pdf': 'Export PDF',
+    'notes-empty': 'You have no notes yet. Use Make Note on any topic or trait page to add one.',
     'search-results': 'Search Results',
     'matches-found': '{count} Matches Found',
     'match-found': '1 Match Found',
@@ -142,6 +140,7 @@ export const strings = {
     back: 'Back',
     menu: 'Menu',
     'close-menu': 'Close menu',
+    close: 'Close',
     'substack-link': 'Neurospicy on Substack',
     'not-found': 'Page not found.',
     'change-category': 'Change category',
@@ -235,7 +234,12 @@ export const strings = {
       'Al eliminar tu cuenta, se borrarán todas las notas que hayas creado. Esta operación no se puede deshacer.',
 
     'make-note': 'Toma Nota',
-    'confirm-deletion': '¿Eliminar esta nota? No se puede deshacer.',
+    print: 'Imprimir',
+    'notes-intro': 'Tomar notas mientras reflexionas sobre cómo tus experiencias se relacionan con ciertos rasgos puede servir de ayuda para la autoevaluación y/o para organizar tus observaciones de cara a una evaluación formal.',
+    'notes-online': '¿Te gusta trabajar en línea? Inicie sesión para tomar notas aquí y podrá exportarlas a PDF en cualquier momento.',
+    'notes-offline': '¿Prefieres trabajar sin conexión? Descargue hojas de trabajo que incluyan listas de rasgos y espacios para escribir o garabatear.',
+    'confirm-note-deletion': '¿Eliminar esta nota? No se puede deshacer.',
+    'confirm-account-deletion': '¿Seguro que quieres cerrar tu cuenta y eliminar todos tus datos?',
 
     /* ---- ADDED ---- */
     attention: 'Atención',
@@ -267,15 +271,7 @@ export const strings = {
     'tic-phenomenology': 'Fenomenología de los tics',
     'premonitory-urges': 'Impulsos premonitorios',
     'tic-suppression-ability': 'Capacidad de supresión de tics',
-    'notes-intro':
-      'Tomar notas mientras reflexionas sobre cómo tus experiencias se relacionan con los rasgos puede ayudarte en la autoevaluación y/o a organizar tus observaciones como preparación para una evaluación formal.',
-    'notes-online':
-      '¿Prefieres trabajar en línea?  Inicia sesión para tomar notas aquí y podrás exportarlas a PDF en cualquier momento.',
-    'notes-offline':
-      '¿Prefieres trabajar sin conexión?  Descarga hojas de trabajo que incluyen listas de rasgos y espacios para escribir o dibujar.',
-    'notes-empty': 'Todavía no tienes notas. Usa la estrella en cualquier página de rasgos para añadir una.',
-    'new-note': 'Nueva nota',
-    'export-pdf': 'Exportar PDF',
+    'notes-empty': 'Todavía no tienes notas. Usa Toma Nota en cualquier página de tema o rasgo para añadir una.',
     'search-results': 'Resultados',
     'matches-found': '{count} coincidencias',
     'match-found': '1 coincidencia',
@@ -285,6 +281,7 @@ export const strings = {
     back: 'Atrás',
     menu: 'Menú',
     'close-menu': 'Cerrar menú',
+    close: 'Cerrar',
     'substack-link': 'Neurospicy en Substack',
     'not-found': 'Página no encontrada.',
     'change-category': 'Cambiar categoría',

@@ -22,9 +22,37 @@ function spaFallback(): Plugin {
   }
 }
 
+/**
+ * Locally (npm run dev / npm run preview), send http://localhost:5173/ to /neurospicy/,
+ * so the root address works while paths still match GitHub Pages.
+ */
+function redirectRootToBase(): Plugin {
+  let base = '/'
+  const redirect = (req: { url?: string }, res: import('node:http').ServerResponse, next: () => void) => {
+    if (req.url === '/' || req.url === '/index.html') {
+      res.writeHead(302, { Location: base })
+      res.end()
+      return
+    }
+    next()
+  }
+  return {
+    name: 'redirect-root-to-base',
+    configResolved(config) {
+      base = config.base
+    },
+    configureServer(server) {
+      server.middlewares.use(redirect)
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(redirect)
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   // Served from https://<username>.github.io/neurospicy/
   base: '/neurospicy/',
-  plugins: [react(), spaFallback()],
+  plugins: [react(), spaFallback(), redirectRootToBase()],
 })

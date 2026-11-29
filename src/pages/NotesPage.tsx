@@ -28,10 +28,16 @@ export function NotesPage() {
             />
           ))}
           <div className="notes__actions">
-            <Button to="/notes/new">{t('new-note')}</Button>
-            <Button variant="secondary" onClick={() => window.print()} disabled={notes.length === 0}>
-              {t('export-pdf')}
-            </Button>
+            <Button to="/notes/new">{t('make-note')}</Button>
+            {notes.length > 0 ? (
+              <Button variant="secondary" to="/notes/print">
+                {t('print')}
+              </Button>
+            ) : (
+              <Button variant="secondary" disabled>
+                {t('print')}
+              </Button>
+            )}
           </div>
         </div>
       ) : (

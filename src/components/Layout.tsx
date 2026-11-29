@@ -4,6 +4,7 @@ import type { Theme } from '../content/topics';
 import { Footer } from './Footer';
 import { Menu } from './Menu';
 import { MenuContext, type MenuState } from './menuContext';
+import { Splash } from './Splash';
 import './Layout.css';
 
 /** App shell: the 1000px max-width container from the Large frames, plus the menu overlay. */
@@ -35,6 +36,7 @@ export function Layout() {
         <Outlet />
         {open && <Menu />}
       </div>
+      <Splash />
       <ScrollRestoration />
     </MenuContext.Provider>
   );

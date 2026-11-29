@@ -19,6 +19,9 @@ export type AppState = {
   signIn: (username: string) => void;
   signOut: () => void;
   deleteAccount: () => void;
+  /** Figma "show-splash": the splash overlay is due (first visit, or after deleting the account). */
+  showSplash: boolean;
+  dismissSplash: () => void;
   notes: Note[];
   addNote: (note: Omit<Note, 'id' | 'createdAt'>) => void;
   updateNote: (id: string, changes: Partial<Pick<Note, 'text' | 'theme'>>) => void;

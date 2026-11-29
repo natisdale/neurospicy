@@ -1,4 +1,5 @@
-import { Navigate, useNavigate } from 'react-router';
+import { useState } from 'react';
+import { Navigate } from 'react-router';
 import { Button } from '../components/Button';
 import { Header } from '../components/Header';
 import { Page } from '../components/Layout';
@@ -8,13 +9,17 @@ import './AccountPage.css';
 /** Figma: Account (674:5762). */
 export function AccountPage() {
   const { t, user, deleteAccount } = useAppState();
-  const navigate = useNavigate();
-  if (!user) return <Navigate to="/sign-in" replace state={{ from: '/account' }} />;
+  // Set on delete so the signed-out guard below sends the user Home, not to sign-in.
+  const [deleted, setDeleted] = useState(false);
+  if (!user) {
+    return deleted ? <Navigate to="/" replace /> : <Navigate to="/sign-in" replace state={{ from: '/account' }} />;
+  }
 
+  // Figma: dialog overlay (815:7846) — OK signs out (authenticated=false, Anonymous mode) and goes Home.
   const onDelete = () => {
-    if (!window.confirm(t('delete-warning'))) return;
+    if (!window.confirm(t('confirm-account-deletion'))) return;
+    setDeleted(true);
     deleteAccount();
-    navigate('/');
   };
 
   return (

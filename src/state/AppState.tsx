@@ -8,6 +8,7 @@ import { AppStateContext, type AppState, type Note } from './context';
  * - language  -> Figma "Localization" modes (en / es)
  * - user      -> Figma "authenticated" variable (Anonymous / Authenticated modes).
  *                Sign-in is mocked: any username signs you in locally.
+ * - showSplash -> Figma "show-splash" variable: true on first visit and after deleting the account.
  * - notes     -> stored per browser; each note keeps the color category of the
  *                page it was written from (Figma Note: "border reflects category").
  */
@@ -16,6 +17,7 @@ const STORAGE = {
   lang: 'neurospicy:lang',
   user: 'neurospicy:user',
   notes: 'neurospicy:notes',
+  showSplash: 'neurospicy:show-splash',
 };
 
 function read<T>(key: string, fallback: T): T {
@@ -40,6 +42,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Lang>(() => read<Lang>(STORAGE.lang, 'en'));
   const [user, setUser] = useState<string | null>(() => read<string | null>(STORAGE.user, null));
   const [notes, setNotes] = useState<Note[]>(() => read<Note[]>(STORAGE.notes, []));
+  const [showSplash, setShowSplash] = useState<boolean>(() => read<boolean>(STORAGE.showSplash, true));
 
   useEffect(() => {
     write(STORAGE.lang, lang);
@@ -47,6 +50,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   }, [lang]);
   useEffect(() => write(STORAGE.user, user), [user]);
   useEffect(() => write(STORAGE.notes, notes), [notes]);
+  useEffect(() => write(STORAGE.showSplash, showSplash), [showSplash]);
 
   const t = useCallback<AppState['t']>(
     (key, vars) => {
@@ -66,17 +70,21 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       user,
       signIn: (username) => setUser(username.trim() || 'Test User'),
       signOut: () => setUser(null),
+      // Figma: account dialog OK sets show-splash, so the next screen starts like a first visit.
       deleteAccount: () => {
         setNotes([]);
         setUser(null);
+        setShowSplash(true);
       },
+      showSplash,
+      dismissSplash: () => setShowSplash(false),
       notes,
       addNote: (note) =>
         setNotes((prev) => [{ ...note, id: crypto.randomUUID(), createdAt: Date.now() }, ...prev]),
       updateNote: (id, changes) => setNotes((prev) => prev.map((n) => (n.id === id ? { ...n, ...changes } : n))),
       deleteNote: (id) => setNotes((prev) => prev.filter((n) => n.id !== id)),
     }),
-    [lang, t, user, notes],
+    [lang, t, user, notes, showSplash],
   );
 
   return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>;

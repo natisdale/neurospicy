@@ -1,0 +1,38 @@
+/* Figma: splash--lottie (700:5077) — full-screen black, animation centered. */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--black);
+  cursor: pointer;
+}
+
+.splash--leaving {
+  animation: splash-out 300ms ease-in forwards;
+}
+
+/* Figma: the Lottie fits a 402 × 278 box (376 × 274 artboard), centered. */
+.splash__stage {
+  width: min(382px, 92vw);
+  aspect-ratio: 376 / 274;
+}
+
+.splash__still {
+  display: block;
+  width: 208px;
+  height: auto;
+}
+
+@keyframes splash-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media print {
+  .splash {
+    display: none;
+  }
+}

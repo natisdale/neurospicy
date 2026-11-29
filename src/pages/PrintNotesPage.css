@@ -1,0 +1,152 @@
+/* Figma: print-notes (550:4183) — print preview on the light-gray background. */
+.print-notes {
+  min-height: 100dvh;
+  overflow-x: auto;
+  background: var(--gray-light);
+}
+
+.print-notes__stage {
+  position: relative;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+/* Figma: print-button-tray (815:7917) — close above print, floating over the preview. */
+.print-notes__tray {
+  position: fixed;
+  top: 17px;
+  /* Over the first page's left margin; follows the centered preview on wide screens. */
+  left: max(17px, calc(50% - 316px + 17px));
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.print-notes__button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--white);
+  cursor: pointer;
+}
+
+.print-notes__button--print {
+  border-radius: 8px;
+}
+
+.print-notes__button img {
+  display: block;
+}
+
+.print-notes__button:hover {
+  background: var(--gray-light);
+}
+
+.print-notes__button:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 2px;
+}
+
+/* Figma: notes-export (815:8099) — pages stacked 10px apart. */
+.print-notes__pages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+}
+
+/*
+ * Figma: notes-export_page (388:3641) — a Letter page at 1px = 1pt. The key starts column one,
+ * then notes fill down and wrap into column two. PrintNotesPage splits notes so each page fits.
+ */
+.print-page {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 10px;
+  width: 612px;
+  height: 792px;
+  padding: 10px 21px;
+  overflow: hidden;
+  background: var(--white);
+}
+
+.print-page__key {
+  flex: none;
+  width: 280px;
+  height: 201px;
+  object-fit: contain;
+}
+
+/* Figma: Note (171:280) at print size — category border, 14px text. */
+.print-note {
+  flex: none;
+  width: 280px;
+  padding: 14px;
+  border: 4px solid var(--primary-color);
+  border-radius: 26px;
+  background: var(--white);
+}
+
+.print-note__text {
+  margin: 0;
+  color: var(--black);
+  font-family: var(--font-family);
+  font-size: 14px;
+  line-height: normal;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* Off-screen copy used to measure note heights at page width. */
+.print-notes__measure {
+  position: absolute;
+  top: 0;
+  left: -10000px;
+  width: 280px;
+  visibility: hidden;
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0;
+  }
+
+  .print-notes {
+    min-height: 0;
+    overflow: visible;
+    background: none;
+  }
+
+  .print-notes__tray,
+  .print-notes__measure {
+    display: none;
+  }
+
+  .print-notes__pages {
+    display: block;
+    padding: 0;
+  }
+
+  /* 612px → 8.5in (816px). Height is 1px short of 11in so rounding never adds a blank page. */
+  .print-page {
+    zoom: calc(816 / 612);
+    height: 791px;
+    break-after: page;
+    print-color-adjust: exact;
+  }
+
+  .print-page:last-child {
+    break-after: auto;
+  }
+}
