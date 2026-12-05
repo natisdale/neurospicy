@@ -66,7 +66,12 @@ export type Topic = {
   sections?: { label: StringKey; paragraphs: StringKey[]; media?: MediaSpec }[];
 };
 
-const uc = (slug: string, label: StringKey): Trait => ({ slug, label, page: { kind: 'under-construction' } });
+/** Trait page built from the Figma `section` component: an intro, a presentation and (usually) an accommodation paragraph. */
+const section = (slug: string, label: StringKey, paragraphs: StringKey[]): Trait => ({
+  slug,
+  label,
+  page: { kind: 'section', paragraphs },
+});
 
 export const topics: Topic[] = [
   {
@@ -166,63 +171,67 @@ export const topics: Topic[] = [
     intro: 'dyslexia-intro',
     linksToExecutiveFunction: true,
     traits: [
-      uc('reading-fluency', 'reading-fluency'),
-      uc('word-recognition', 'word-recognition'),
-      uc('phonological-processing', 'phonological-processing'),
-      uc('spelling-written-expression', 'spelling-writing'),
-      uc('rapid-automatized-naming', 'rapid-automatized-naming'),
+      section('reading-fluency', 'reading-fluency', ['reading-fluency-intro', 'reading-fluency-presentation']),
+      section('word-recognition', 'word-recognition', ['word-rec-intro', 'word-rec-presentation']),
+      section('phonological-processing', 'phonological-processing', ['phonology-intro', 'phonology-presentation']),
+      section('spelling-written-expression', 'spelling-writing', ['spelling-writing-intro', 'spelling-writing-presentation', 'spelling-writing-accommodation']),
+      section('rapid-automatized-naming', 'rapid-automatized-naming', ['naming-intro', 'naming-presentation']),
     ],
   },
   {
     slug: 'autism',
     theme: 'autism',
     title: 'Autism',
+    intro: 'asd-intro',
     logoLabel: 'asd',
     linksToExecutiveFunction: true,
     traits: [
-      uc('communication-interaction', 'communication-interaction'),
-      uc('repetition-restriction', 'repetition-restriction'),
-      uc('sensory-processing', 'sensory-processing'),
-      uc('language-development', 'language-development'),
-      uc('adaptive-functioning', 'adaptive-functioning'),
-      uc('cognitive-profile-spikes', 'cognitive-profile-spikes'),
+      section('communication-interaction', 'communication-interaction', ['communication-intro', 'communication-presentation', 'communication-accommodation']),
+      section('repetition-restriction', 'repetition-restriction', ['repetition-intro', 'repetition-presentation', 'repetition-accommodation']),
+      section('sensory-processing', 'sensory-processing', ['sensory-intro', 'sensory-presentation', 'sensory-accommodation']),
+      section('language-development', 'language-development', ['language-intro', 'language-presentation', 'language-accommodation']),
+      section('adaptive-functioning', 'adaptive-functioning', ['adaptive-intro', 'adaptive-presentation', 'adaptive-accommodation']),
+      section('cognitive-profile-spikes', 'cognitive-profile-spikes', ['spikes-intro', 'spikes-presentation', 'spikes-accommodation']),
     ],
   },
   {
     slug: 'dyspraxia',
     theme: 'dyspraxia',
     title: 'dyspraxia',
+    intro: 'dyspraxia-intro',
     linksToExecutiveFunction: true,
     traits: [
-      uc('gross-motor-skills', 'gross-motor-skills'),
-      uc('fine-motor-skills', 'fine-motor-skills'),
-      uc('motor-planning', 'motor-planning'),
-      uc('bilateral-coordination', 'bilateral-coordination'),
-      uc('proprioception', 'proprioception'),
+      section('gross-motor-skills', 'gross-motor-skills', ['gsm-intro', 'gsm-presentation', 'gsm-accommodation']),
+      section('fine-motor-skills', 'fine-motor-skills', ['fsm-intro', 'fsm-presentation', 'fsm-accommodation']),
+      section('motor-planning', 'motor-planning', ['motor-planning-intro', 'motor-planning-presentation', 'motor-planning-accommodation']),
+      section('bilateral-coordination', 'bilateral-coordination', ['bilateral-coordination-intro', 'bilateral-coordination-presentation', 'bilateral-coordination-accommodation']),
+      section('proprioception', 'proprioception', ['proprioception-intro', 'proprioception-presentation', 'proprioception-accommodation']),
     ],
   },
   {
     slug: 'dyscalculia',
     theme: 'dyscalculia',
     title: 'dyscalculia',
+    intro: 'dyscalculia-intro',
     linksToExecutiveFunction: true,
     traits: [
-      uc('number-sense', 'number-sense'),
-      uc('numerical-facts', 'numerical-facts'),
-      uc('calculation-procedures', 'calculation-procedures'),
-      uc('math-anxiety', 'math-anxiety'),
-      uc('visual-spatial', 'visual-spatial-skills'),
+      section('number-sense', 'number-sense', ['number-sense-intro', 'number-sense-presentation', 'number-sense-accommodation']),
+      section('numerical-facts', 'numerical-facts', ['numerical-facts-intro', 'numerical-facts-presentation', 'numerical-facts-accommodation']),
+      section('calculation-procedures', 'calculation-procedures', ['calculation-intro', 'calculation-presentation', 'calculation-accommodation']),
+      section('math-anxiety', 'math-anxiety', ['math-anxiety-intro', 'math-anxiety-presentation', 'math-anxiety-accommodation']),
+      section('visual-spatial', 'visual-spatial-skills', ['visual-spatial-intro', 'visual-spatial-presentation', 'visual-spatial-accommodation']),
     ],
   },
   {
     slug: 'tourettes',
     theme: 'tourettes',
     title: 'tourette',
+    intro: 'tourette-intro',
     linksToExecutiveFunction: true,
     traits: [
-      uc('tic-phenomenology', 'tic-phenomenology'),
-      uc('premonitory-urges', 'premonitory-urges'),
-      uc('tic-suppression-ability', 'tic-suppression-ability'),
+      section('tic-phenomenology', 'tic-phenomenology', ['tic-phenomenology-intro', 'tic-phenomenology-presentation', 'tic-phenomenology-accommodation']),
+      section('premonitory-urges', 'premonitory-urges', ['premonitory-urges-intro', 'premonitory-urges-presentation', 'premonitory-urges-accommodation']),
+      section('tic-suppression-ability', 'tic-suppression-ability', ['tic-suppression-intro', 'tic-suppression-presentation', 'tic-suppression-accommodation']),
     ],
   },
 ];
